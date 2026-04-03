@@ -270,13 +270,11 @@ int Encoder::encode(Frame& f)
 
             pkt->stream_index = stream->index;
 
-            AVPacket* tmp = av_packet_alloc();
-
             // needed to prevent corruption in dts
             if (pkt->dts > pkt->pts) 
                 pkt->dts = pkt->pts - 2;
 
-            tmp = av_packet_clone(pkt);
+            AVPacket* tmp = av_packet_clone(pkt);
 
             if (first_pass) {
                 pts_offset = tmp->pts;
@@ -299,8 +297,7 @@ int Encoder::encode(Frame& f)
             */
 
             writer->write(tmp);
-
-            // are we missing av_packet_free?
+            av_packet_free(&tmp);
         }
     }
     catch (const Exception& e) {
