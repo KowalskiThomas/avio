@@ -716,9 +716,9 @@ void Display::snapshot()
         std::cout << "Display::snapshot exception: " << e.what() << std::endl;
     }    
 
-    if (codec_ctx) avcodec_close(codec_ctx);
+    if (codec_ctx) avcodec_free_context(&codec_ctx);
     if (fmt_ctx) {
-        avio_close(fmt_ctx->pb);
+        if (fmt_ctx->pb) avio_closep(&fmt_ctx->pb);
         avformat_free_context(fmt_ctx);
     }
 }
